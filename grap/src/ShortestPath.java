@@ -1,15 +1,21 @@
 public class ShortestPath {
-    public static Result DM_SP(int[][] graph, int start) {
-        throw new UnsupportedOperationException("다익스트라 구현 전");
+
+    int n; // 정점 수 저장
+    int[][] grap;
+    ShortestPath(int n) {
+        this.n = n;
+        // 0 점점은 없기 때문에 이렇게 배열 만듦
+        this.grap = new int[n + 1][n + 1];
     }
 
-    public static final class Result {
-        public final long[] distance;
-        public final int[] previous;
 
-        public Result(long[] distance, int[] previous) {
-            this.distance = distance;
-            this.previous = previous;
+    public void printGrap() {
+        for (int i = 0; i < n + 1; i++) {
+            for (int j = 0; j < n + 1; j++) {
+                System.out.print(grap[i][j]);
+            }
+            System.out.println();
         }
     }
+
 }
