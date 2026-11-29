@@ -3,53 +3,38 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Main {
-    public static void main(String[] args) throws IOException {
+    public static void main(String[] args)  throws IOException {
+        // 인접행렬 만들고 출력
+        ShortestPath[] graphs = GrapInput.grap2In();
 
+        System.out.println("2. 최단 경로 구하기 수행 결과\n");
 
+        for (int i = 0; i < graphs.length; i++) {
+            ArrayList<ArrayList<Integer>> routes = graphs[i].ShortCut().routes();
+            int[] distance = graphs[i].ShortCut().distance();
 
-        // input2.txt (다익스트라 부분 파일 읽어내기 코드입니다)
-        try(BufferedReader reader = Files.newBufferedReader(Path.of("input2.txt"))) {
-            // 정점 수 받아내기
-            while(true) {
-                String vCount = reader.readLine();
-                if (vCount ==  null) {
-                    break;
-                }
-                int n = Integer.parseInt(vCount);
-                ShortestPath sp = new ShortestPath(n);
+            System.out.printf("그래프 [%d]\n", i + 1);
+            System.out.println("--------------------------");
+            System.out.println("시작점: " + 1);
 
-                // 정점 수 만큼 순회하면서 인접행렬 만들기
-                for(int i = 0; i < n; i++) {
-                    String vString = reader.readLine();
-                    String[] vToken = vString.trim().split("\\s+");
-
-                    int mainV = Integer.parseInt(vToken[0]); // 메인 정점
-                    int currentV = 0; // 연결된 정점
-                    int currentW = 0; // 경로의 가중치
-
-                    // 현재 토큰이 가중치인가?
-                    boolean isWeight = false;
-
-                    // 입력 넣기
-                    for (int j = 1; j < vToken.length; j++) {
-                        if (!isWeight) {
-                            currentV = Integer.parseInt(vToken[j]);
-                        } else {
-                            currentW = Integer.parseInt(vToken[j]);
-                            sp.grap[mainV][currentV] = currentW;
-                        }
-                        isWeight = !isWeight; // 가중치 인지 여부 역전
+            for (int j = 2; j < routes.toArray().length; j++) {
+                System.out.printf("정점 [%d]: ", j);
+                for (int k = 0; k < routes.get(j).toArray().length; k++) {
+                    if (k == (routes.get(j).toArray().length - 1)) {
+                        System.out.print(routes.get(j).get(k) + ", ");
+                    }
+                    else {
+                        System.out.print(routes.get(j).get(k) + " - ");
                     }
                 }
-                sp.printGrap();
+                System.out.println("길이: " + distance[j]);
             }
 
-
-
+            System.out.println("============================\n");
         }
-
-
-
     }
 }
