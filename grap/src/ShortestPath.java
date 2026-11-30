@@ -5,7 +5,7 @@ public class ShortestPath {
 
     int n; // 정점 수 저장
     int[][] grap;
-    int[] distance;
+    long[] distance;
 
     ArrayList<ArrayList<Integer>> routes = new ArrayList<>();
 
@@ -14,7 +14,7 @@ public class ShortestPath {
 
         // 0 점점은 없기 때문에 이렇게 배열 만듦
         this.grap = new int[n + 1][n + 1];
-        this.distance = new int[n + 1];
+        this.distance = new long[n + 1];
 
         for (int i = 2; i < n + 1; i++) {
             this.distance[i] = -1;
@@ -27,8 +27,12 @@ public class ShortestPath {
         routes.get(1).add(1);
     }
 
-    public record Result(int[] distance, ArrayList<ArrayList<Integer>> routes) {}
+    public record Result(long[] distance, ArrayList<ArrayList<Integer>> routes) {}
 
+
+    public Result DM_SP() {
+        return ShortCut();
+    }
 
     public Result ShortCut() {
         // 정점별 최단 경로 기록
