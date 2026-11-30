@@ -4,7 +4,7 @@ import java.util.List;
 public class DFS {
     // 깊이 우선 탐색: start 정점에서 시작해 방문한 순서를 리스트로 반환
     // graph는 1번 정점부터 쓰는 인접 행렬 (크기 n + 1, 0번 인덱스는 사용 안 함)
-    public static List<Integer> DM_DFS(int[][] graph, int start) {
+    public static List<Integer> dfs(int[][] graph, int start) {
         int n = graph.length - 1;
         boolean[] visited = new boolean[n + 1];
         List<Integer> result = new ArrayList<>();
