@@ -1,8 +1,4 @@
 public class BFS {
-    public static int[] DM_BFS(int[][] graph, int start) {
-        return bfs(graph, start);
-    }
-
     public static int[] bfs(int[][] graph, int start) {
         int n = graph.length - 1;
         boolean[] visited = new boolean[n + 1];
